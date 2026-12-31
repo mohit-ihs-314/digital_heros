@@ -1,5 +1,7 @@
 
 import Link from "next/link";
+import FallbackImage from "@/components/FallbackImage";
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -74,24 +76,40 @@ const divisions = [
 const heroImage =
   "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=90";
 
+const heroFallback =
+  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85";
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#f6f5f1] text-[#171717]">
+
       {/* Navigation */}
       <nav className="sticky top-0 z-50 border-b border-black/10 bg-[#f6f5f1]/95 backdrop-blur">
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-12">
+
           <Link href="/" className="text-2xl font-black tracking-tight">
             DIGITAL<span className="text-[#e65b35]">HEROES.</span>
           </Link>
 
           <div className="hidden items-center gap-9 text-sm font-medium md:flex">
-            <Link href="#products" className="transition hover:text-[#e65b35]">
+            <Link
+              href="#products"
+              className="transition hover:text-[#e65b35]"
+            >
               Products
             </Link>
-            <Link href="#about" className="transition hover:text-[#e65b35]">
+
+            <Link
+              href="#about"
+              className="transition hover:text-[#e65b35]"
+            >
               About us
             </Link>
-            <Link href="#process" className="transition hover:text-[#e65b35]">
+
+            <Link
+              href="#process"
+              className="transition hover:text-[#e65b35]"
+            >
               How it works
             </Link>
           </div>
@@ -112,13 +130,17 @@ export default function Home() {
               <ArrowUpRight size={16} />
             </Link>
           </div>
+
         </div>
       </nav>
 
-      {/* Hero */}
+      {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-black/10">
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-20 lg:grid-cols-2 lg:px-12 lg:py-28">
+
+          {/* Hero Content */}
           <div className="relative z-10">
+
             <div className="mb-8 flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#e65b35]">
               <span className="h-2 w-2 rounded-full bg-[#e65b35]" />
               YOUR IDEAS. OUR PRECISION.
@@ -139,6 +161,7 @@ export default function Home() {
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
+
               <Link
                 href="#products"
                 className="flex items-center gap-3 bg-black px-7 py-4 text-sm font-bold text-white transition hover:bg-[#e65b35]"
@@ -153,9 +176,12 @@ export default function Home() {
               >
                 How it works
               </Link>
+
             </div>
 
+            {/* Statistics */}
             <div className="mt-16 grid max-w-md grid-cols-3 border-t border-black/10 pt-7">
+
               <div>
                 <p className="text-2xl font-black">06</p>
                 <p className="mt-1 text-[10px] tracking-widest text-neutral-500">
@@ -176,24 +202,26 @@ export default function Home() {
                   CUSTOM
                 </p>
               </div>
+
             </div>
           </div>
 
           {/* Hero Image */}
           <div className="relative h-[480px] overflow-hidden bg-neutral-300 lg:h-[620px]">
-            <img
+
+            <FallbackImage
               src={heroImage}
+              fallback={heroFallback}
               alt="Professional manufacturing and production workspace"
+              loading="eager"
               fetchPriority="high"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
               className="h-full w-full object-cover"
             />
 
-            <div className="absolute inset-0 bg-black/10" />
+            <div className="absolute inset-0 bg-black/10 pointer-events-none" />
 
             <div className="absolute bottom-6 left-6 right-6 bg-white p-6">
+
               <p className="text-xs font-bold tracking-widest text-[#e65b35]">
                 MADE TO MAKE AN IMPACT
               </p>
@@ -201,17 +229,21 @@ export default function Home() {
               <p className="mt-2 text-xl font-black">
                 Your vision. Production ready.
               </p>
+
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* Products */}
+      {/* Products Section */}
       <section
         id="products"
         className="mx-auto max-w-[1440px] px-6 py-24 lg:px-12"
       >
+
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+
           <div>
             <p className="mb-4 text-xs font-bold tracking-[0.2em] text-[#e65b35]">
               WHAT WE CREATE
@@ -228,27 +260,27 @@ export default function Home() {
             Explore our specialised print divisions and find
             the perfect solution for your next project.
           </p>
+
         </div>
 
+        {/* Product Cards */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
           {divisions.map((item) => (
             <Link
               href={`/products/${item.no}`}
               key={item.no}
               className="group overflow-hidden border border-black/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
+
+              {/* Product Image */}
               <div className="relative h-64 overflow-hidden bg-neutral-200">
-                <img
+
+                <FallbackImage
                   src={item.image}
+                  fallback={item.fallback}
                   alt={item.name}
                   loading="lazy"
-                  onError={(e) => {
-                    const img = e.currentTarget;
-
-                    if (img.src !== item.fallback) {
-                      img.src = item.fallback;
-                    }
-                  }}
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
 
@@ -259,9 +291,12 @@ export default function Home() {
                 <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center bg-[#e65b35] text-white">
                   <ArrowUpRight size={20} />
                 </span>
+
               </div>
 
+              {/* Product Details */}
               <div className="p-6">
+
                 <p className="mb-3 text-xs font-bold text-neutral-400">
                   / {item.no}
                 </p>
@@ -273,9 +308,12 @@ export default function Home() {
                 <p className="mt-3 text-sm leading-6 text-neutral-500">
                   {item.desc}
                 </p>
+
               </div>
+
             </Link>
           ))}
+
         </div>
       </section>
 
@@ -285,6 +323,7 @@ export default function Home() {
         className="bg-[#171717] px-6 py-20 text-white lg:px-12"
       >
         <div className="mx-auto grid max-w-[1440px] gap-12 md:grid-cols-3">
+
           <div>
             <Zap className="mb-5 text-[#e65b35]" size={30} />
 
@@ -320,11 +359,13 @@ export default function Home() {
               Track your jobs from artwork approval to completion.
             </p>
           </div>
+
         </div>
       </section>
 
       {/* Process */}
       <section id="process" className="px-6 py-20 text-center">
+
         <p className="text-xs font-bold tracking-widest text-[#e65b35]">
           SIMPLE BY DESIGN
         </p>
@@ -337,20 +378,29 @@ export default function Home() {
           Choose your product, customise your artwork, approve your
           proof and let our production workflow take care of the rest.
         </p>
+
       </section>
 
       {/* Footer */}
       <footer className="border-t border-black/10 px-6 py-9 lg:px-12">
+
         <div className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-5 text-xs text-neutral-500">
+
           <Link href="/" className="font-black tracking-tight text-black">
             DIGITAL<span className="text-[#e65b35]">HEROES.</span>
           </Link>
 
-          <p>© 2026 Digital Heroes. All rights reserved.</p>
+          <p>
+            © 2026 Digital Heroes. All rights reserved.
+          </p>
 
-          <p>Printing beyond limits.</p>
+          <p>
+            Printing beyond limits.
+          </p>
+
         </div>
       </footer>
+
     </main>
   );
 }
