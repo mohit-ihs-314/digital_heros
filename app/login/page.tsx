@@ -27,6 +27,7 @@ export default function LoginPage() {
 
     try {
       if (isSignup) {
+        // CUSTOMER SIGNUP
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -40,8 +41,8 @@ export default function LoginPage() {
 
         if (error) throw error;
 
-        if (data.session) {
-          router.push("/dashboard");
+        if (data.session && data.user) {
+          router.replace("/dashboard");
           router.refresh();
         } else {
           setSuccess(true);
@@ -50,18 +51,47 @@ export default function LoginPage() {
           );
         }
       } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
+        // LOGIN
+        const { data, error } =
+          await supabase.auth.signInWithPassword({
+            email,
+            password,
+          });
 
         if (error) throw error;
 
-        router.push("/dashboard");
+        if (!data.user) {
+          throw new Error("Unable to verify your account.");
+        }
+
+        // FETCH USER ROLE FROM SUPABASE
+        const { data: profile, error: profileError } =
+          await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", data.user.id)
+            .single();
+
+        if (profileError) {
+          await supabase.auth.signOut();
+
+          throw new Error(
+            "Unable to verify your account role. Please contact support."
+          );
+        }
+
+        // ROLE-BASED REDIRECTION
+        if (profile.role === "admin") {
+          router.replace("/admin");
+        } else {
+          router.replace("/dashboard");
+        }
+
         router.refresh();
       }
     } catch (error) {
       setSuccess(false);
+
       setMessage(
         error instanceof Error
           ? error.message
@@ -91,7 +121,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* Authentication card */}
+        {/* Authentication Card */}
         <div className="border border-black/10 bg-white p-8 shadow-sm sm:p-10">
 
           <div className="mb-7">
