@@ -16,6 +16,8 @@ import {
   Search,
   RefreshCw,
   Download,
+  FileImage,
+  FileCheck,
 } from "lucide-react";
 
 type Order = {
@@ -61,14 +63,14 @@ export default function AdminDashboard() {
       orders.map((order) => ({
         "Order ID": order.id,
         "Customer ID": order.user_id,
-        "Product": order.product_name,
-        "Quantity": order.quantity,
+        Product: order.product_name,
+        Quantity: order.quantity,
         "Width (mm)": order.width,
         "Height (mm)": order.height,
-        "Material": order.material,
-        "Orientation": order.orientation || "-",
+        Material: order.material,
+        Orientation: order.orientation || "-",
         "Total (INR)": order.total,
-        "Status": order.status,
+        Status: order.status,
         "Created At": new Date(order.created_at).toLocaleString("en-IN"),
       }))
     );
@@ -304,11 +306,28 @@ export default function AdminDashboard() {
               </p>
             </div>
 
+            {/* Admin Actions */}
             <div className="flex flex-wrap gap-3">
+              <Link
+                href="/admin/artwork"
+                className="flex items-center gap-2 border border-black/15 bg-white px-4 py-3 text-sm font-bold text-[#171717] transition hover:border-[#e65b35] hover:text-[#e65b35]"
+              >
+                <FileImage size={17} />
+                Review Artwork
+              </Link>
+
+              <Link
+                href="/admin/proofs"
+                className="flex items-center gap-2 bg-[#e65b35] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#cf4825]"
+              >
+                <FileCheck size={17} />
+                Upload Proof
+              </Link>
+
               <button
                 onClick={exportOrdersCSV}
                 disabled={orders.length === 0}
-                className="flex items-center gap-2 bg-[#e65b35] px-4 py-3 text-sm font-bold text-white hover:bg-[#cf4825] disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex items-center gap-2 border border-black/15 bg-white px-4 py-3 text-sm font-bold text-[#171717] hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Download size={16} />
                 Export CSV
