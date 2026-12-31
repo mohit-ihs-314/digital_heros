@@ -1,69 +1,272 @@
-import Image from "next/image";
+
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Menu,
+  Package,
+  Sparkles,
+  Zap,
+  ShieldCheck,
+} from "lucide-react";
+
+const divisions = [
+  {
+    no: "01",
+    name: "Labels & Stickers",
+    desc: "Precision printed labels for products and packaging.",
+    image: "https://images.unsplash.com/photo-1634942536790-2537b5c8c78e?w=900",
+    tag: "BRANDING",
+  },
+  {
+    no: "02",
+    name: "Race & Event Numbers",
+    desc: "Professional race bibs built for every competition.",
+    image: "https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?w=900",
+    tag: "SPORTS",
+  },
+  {
+    no: "03",
+    name: "MTB Boards",
+    desc: "Durable custom number plates for mountain biking.",
+    image: "https://images.unsplash.com/photo-1544191696-15693072e0b5?w=900",
+    tag: "CYCLING",
+  },
+  {
+    no: "04",
+    name: "Custom Stamps",
+    desc: "Reliable custom stamps for business and everyday use.",
+    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900",
+    tag: "BUSINESS",
+  },
+  {
+    no: "05",
+    name: "Trophies",
+    desc: "Celebrate achievement with personalised awards.",
+    image: "https://images.unsplash.com/photo-1567427018141-0584cfcbf1b8?w=900",
+    tag: "AWARDS",
+  },
+  {
+    no: "06",
+    name: "Laser-cut Work",
+    desc: "Precision-cut designs in a variety of materials.",
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=900",
+    tag: "CUSTOM",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen bg-[#f6f5f1] text-[#171717]">
+
+      <nav className="sticky top-0 z-50 border-b border-black/10 bg-[#f6f5f1]/95 backdrop-blur">
+        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-12">
+
+          <Link href="/" className="text-2xl font-black tracking-tight">
+            DIGITAL<span className="text-[#e65b35]">HEROES.</span>
+          </Link>
+
+          <div className="hidden items-center gap-9 text-sm font-medium md:flex">
+            <Link href="#products">Products</Link>
+            <Link href="#about">About us</Link>
+            <Link href="#process">How it works</Link>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <Link href="/login" className="hidden text-sm font-semibold sm:block">
+              Sign in
+            </Link>
+            <Link
+              href="#products"
+              className="flex items-center gap-2 bg-[#e65b35] px-5 py-3 text-sm font-bold text-white transition hover:bg-black"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              Start a project <ArrowUpRight size={16} />
+            </Link>
+          </div>
+
+        </div>
+      </nav>
+
+      <section className="relative overflow-hidden border-b border-black/10">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-20 lg:grid-cols-2 lg:px-12 lg:py-28">
+
+          <div className="relative z-10">
+            <div className="mb-8 flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#e65b35]">
+              <span className="h-2 w-2 rounded-full bg-[#e65b35]" />
+              YOUR IDEAS. OUR PRECISION.
+            </div>
+
+            <h1 className="max-w-3xl text-6xl font-black leading-[0.95] tracking-[-0.06em] sm:text-7xl lg:text-8xl">
+              PRINTING
+              <br />
+              BEYOND
+              <br />
+              <span className="text-[#e65b35]">LIMITS.</span>
+            </h1>
+
+            <p className="mt-8 max-w-md text-base leading-7 text-neutral-600">
+              From product labels to precision laser cutting.
+              Configure, customise and order professional print
+              products — all in one place.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link
+                href="#products"
+                className="flex items-center gap-3 bg-black px-7 py-4 text-sm font-bold text-white hover:bg-[#e65b35]"
+              >
+                Explore products <ArrowRight size={17} />
+              </Link>
+
+              <Link
+                href="#process"
+                className="border border-black/20 px-7 py-4 text-sm font-bold hover:border-black"
+              >
+                How it works
+              </Link>
+            </div>
+
+            <div className="mt-16 grid max-w-md grid-cols-3 border-t border-black/10 pt-7">
+              <div>
+                <p className="text-2xl font-black">06</p>
+                <p className="mt-1 text-[10px] tracking-widest text-neutral-500">DIVISIONS</p>
+              </div>
+              <div>
+                <p className="text-2xl font-black">24/7</p>
+                <p className="mt-1 text-[10px] tracking-widest text-neutral-500">ORDERING</p>
+              </div>
+              <div>
+                <p className="text-2xl font-black">100%</p>
+                <p className="mt-1 text-[10px] tracking-widest text-neutral-500">CUSTOM</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative h-[480px] overflow-hidden bg-neutral-300 lg:h-[620px]">
+            <img
+              src="https://images.unsplash.com/photo-1504274066651-8d31a536b11a?w=1400"
+              alt="Professional printing workspace"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-black/10" />
+
+            <div className="absolute bottom-6 left-6 right-6 bg-white p-6">
+              <p className="text-xs font-bold tracking-widest text-[#e65b35]">
+                MADE TO MAKE AN IMPACT
+              </p>
+              <p className="mt-2 text-xl font-black">
+                Your vision. Production ready.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="products" className="mx-auto max-w-[1440px] px-6 py-24 lg:px-12">
+
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="mb-4 text-xs font-bold tracking-[0.2em] text-[#e65b35]">
+              WHAT WE CREATE
+            </p>
+            <h2 className="text-4xl font-black tracking-tight sm:text-5xl">
+              SIX DIVISIONS.<br />INFINITE POSSIBILITIES.
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-6 text-neutral-500">
+            Explore our specialised print divisions and find
+            the perfect solution for your next project.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {divisions.map((item) => (
+            <Link
+              href={`/products/${item.no}`}
+              key={item.no}
+              className="group overflow-hidden border border-black/10 bg-white transition hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div className="relative h-64 overflow-hidden bg-neutral-200">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+                <span className="absolute left-4 top-4 bg-white px-3 py-2 text-[10px] font-bold tracking-widest">
+                  {item.tag}
+                </span>
+                <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center bg-[#e65b35] text-white">
+                  <ArrowUpRight size={20} />
+                </span>
+              </div>
+
+              <div className="p-6">
+                <p className="mb-3 text-xs font-bold text-neutral-400">
+                  / {item.no}
+                </p>
+                <h3 className="text-xl font-black">{item.name}</h3>
+                <p className="mt-3 text-sm leading-6 text-neutral-500">
+                  {item.desc}
+                </p>
+              </div>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="about" className="bg-[#171717] px-6 py-20 text-white lg:px-12">
+        <div className="mx-auto grid max-w-[1440px] gap-12 md:grid-cols-3">
+
+          <div>
+            <Zap className="mb-5 text-[#e65b35]" size={30} />
+            <h3 className="text-xl font-black">Instant pricing</h3>
+            <p className="mt-3 text-sm leading-6 text-neutral-400">
+              Configure your products and see pricing update instantly.
+            </p>
+          </div>
+
+          <div>
+            <Sparkles className="mb-5 text-[#e65b35]" size={30} />
+            <h3 className="text-xl font-black">Custom designs</h3>
+            <p className="mt-3 text-sm leading-6 text-neutral-400">
+              Create your artwork with our online design experience.
+            </p>
+          </div>
+
+          <div>
+            <ShieldCheck className="mb-5 text-[#e65b35]" size={30} />
+            <h3 className="text-xl font-black">Production ready</h3>
+            <p className="mt-3 text-sm leading-6 text-neutral-400">
+              Track your jobs from artwork approval to completion.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="process" className="px-6 py-20 text-center">
+        <p className="text-xs font-bold tracking-widest text-[#e65b35]">
+          SIMPLE BY DESIGN
+        </p>
+        <h2 className="mt-4 text-4xl font-black">FROM IDEA TO DELIVERY.</h2>
+        <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-neutral-500">
+          Choose your product, customise your artwork, approve your
+          proof and let our production workflow take care of the rest.
+        </p>
+      </section>
+
+      <footer className="border-t border-black/10 px-6 py-9 lg:px-12">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-5 text-xs text-neutral-500">
+          <p className="font-black tracking-tight text-black">
+            DIGITAL<span className="text-[#e65b35]">HEROES.</span>
+          </p>
+          <p>© 2026 Digital Heroes. All rights reserved.</p>
+          <p>Printing beyond limits.</p>
+        </div>
+      </footer>
+
+    </main>
   );
 }
